@@ -24,9 +24,15 @@ public class BunTest {
 
     @ParameterizedTest
     @MethodSource("bunDataSource")
-    public void createBunTest(String name, float price){
+    public void createBunCheckNameTest(String name, float price){
         bun = new Bun(name, price);
         assertEquals(name, bun.getName());
+    }
+
+    @ParameterizedTest
+    @MethodSource("bunDataSource")
+    public void createBunCheckPriceTest(String name, float price){
+        bun = new Bun(name, price);
         assertEquals(price, bun.getPrice());
     }
 }
